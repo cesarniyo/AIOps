@@ -3,12 +3,16 @@
 
 '''
 
-
 import os
 import psycopg2
-from flask import Flask, render_template, request, url_for, redirect
+from flask import Flask, render_template, request, url_for, redirect, jsonify
+from rag_agent import ask_agent
 
 app = Flask(__name__)
+
+
+STREAMLIT_URL = os.environ.get("STREAMLIT_URL", "http://localhost:8501")
+
 
 def get_db_connection():
     conn = psycopg2.connect(host=os.environ['POSTGRES_HOST'],
@@ -17,6 +21,8 @@ def get_db_connection():
                             user=os.environ['POSTGRES_USER'],
                             password=os.environ['POSTGRES_PASSWORD'])
     return conn
+
+
 
 @app.route('/')
 def index():
@@ -48,6 +54,25 @@ def create():
         return redirect(url_for('index'))
 
     return render_template('create.html')
+
+
+
+@app.route("/rag")
+def rag_ui():
+    """Redirects users from Flask (/rag) to the Streamlit RAG Agent UI."""
+    return redirect(STREAMLIT_URL)
+
+
+@app.route("/api/rag", methods=["POST"])
+def rag_api():
+    """Invokes the LangChain RAG agent directly via JSON API."""
+    data = request.get_json(silent=True) or {}
+    question = data.get("question", "")
+    if not question:
+        return jsonify({"error": "Missing 'question' field"}), 400
+    answer = ask_agent(question)
+    return jsonify({"question": question, "answer": answer})
+
 
 
 if __name__ == "__main__":
