@@ -75,7 +75,7 @@ runs:
         kubectl create secret generic openai-secret \
           --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY" \
           --dry-run=client -o yaml | kubectl apply -f -
-          
+
         kubectl apply -f $MANIFESTS_DIR/app-postgres-secret.yaml
         kubectl apply -f $MANIFESTS_DIR/app-postgres-config.yaml
         kubectl apply -f $MANIFESTS_DIR/app-deploy-service.yaml
@@ -84,22 +84,3 @@ runs:
         kubectl rollout status deployment/flask-app
         kubectl rollout status deployment/streamlit-app
         kubectl exec deployment/flask-app -- python /app/app-flask/init_db.py
-
-
-
-    # - name: Deploy to Amazon EKS
-    #   shell: bash
-    #   env:
-    #     CLUSTER_NAME: ${{ inputs.cluster_name }}
-    #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-    #     ECR_REPOSITORY: ${{ inputs.ecr_repository }}
-    #     IMAGE_TAG: ${{ github.sha }}
-    #     MANIFESTS_DIR: ${{ inputs.k8s_manifests_dir }}
-    #   run: |
-    #     aws eks update-kubeconfig --region ${{ inputs.aws_region }} --name $CLUSTER_NAME
-    #     kubectl apply -f $MANIFESTS_DIR/app-postgres-secret.yaml
-    #     kubectl apply -f $MANIFESTS_DIR/app-postgres-config.yaml
-    #     kubectl apply -f $MANIFESTS_DIR/app-deploy-service.yaml
-    #     kubectl set image deployment/${{ inputs.deployment_name }} ${{ inputs.container_name }}=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-    #     kubectl rollout status deployment/${{ inputs.deployment_name }}
-    #     kubectl exec deployment/${{ inputs.deployment_name }} -- python /app/app-flask/init_db.py
