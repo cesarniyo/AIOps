@@ -29,7 +29,7 @@ USER appuser
 
 EXPOSE 5000 8501
 
-CMD ["python", "/app/app-flask/app.py"]
+CMD ["python", "/app/flask-app/app.py"]
 
 
 # docker build -t flask-kubernetes .

@@ -83,4 +83,4 @@ runs:
         kubectl set image deployment/streamlit-app streamlit-app=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
         kubectl rollout status deployment/flask-app
         kubectl rollout status deployment/streamlit-app
-        kubectl exec deployment/flask-app -- python /app/app-flask/init_db.py
+        kubectl exec deployment/flask-app -- python /app/flask-app/init_db.py

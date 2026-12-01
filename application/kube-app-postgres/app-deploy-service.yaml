@@ -67,7 +67,7 @@ spec:
       containers:
         - name: streamlit-app
           image: ://amazonaws.com
-          command: ["streamlit", "run", "/app/app-flask/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+          command: ["streamlit", "run", "/app/flask-app/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
           ports:
             - containerPort: 8501
           envFrom:
