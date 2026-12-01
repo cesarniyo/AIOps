@@ -77,7 +77,7 @@ jobs:
           cluster_name: "test-aiops-use2-eks"
           deployment_name: "flask-app"
           container_name: "flask-app"
-          app_directory: "Flask-app"
+          app_directory: "application"
           k8s_manifests_dir: "Flask-app/kube-app-postgres"
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
 
