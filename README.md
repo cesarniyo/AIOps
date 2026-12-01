@@ -4,6 +4,12 @@
 
 # How to navigate this code:
 
+# INFRASTRACTURE
+
+# APPLICATION
+
+
+
 # LOCAL RUN:
 		SET APPLICATION ENV
 		#=======================
@@ -86,17 +92,19 @@
 			• Default output format: json
 	3. Verify your terminal is authenticated as test-user:bash
 			• aws sts get-caller-identity
-	3. Connect kubectl to Your EKS Cluster
+
+
+	4. Connect kubectl to Your EKS Cluster
 		aws eks update-kubeconfig --region us-east-2 --name test-aiops-use2-eks
 
 
-	4. Run Your First kubectl Commands
+	5. Run Your First kubectl Commands
 		kubectl cluster-info
 		kubectl get namespaces
 		kubectl get nodes
 		kubectl get pods -A
 
-	5. Deploy and Manage Applications
+	6. Deploy and Manage Applications
 		Once kubectl get nodes shows your EC2 nodes as Ready, you interact with the cluster by applying declarative YAML files:
 		bash
 	# Deploy an application (Deployment, Service, Secrets, etc.)
