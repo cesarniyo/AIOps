@@ -71,10 +71,12 @@ runs:
       run: |
         aws eks update-kubeconfig --region ${{ inputs.aws_region }} --name $CLUSTER_NAME
 
+
         kubectl create secret generic openai-secret \
           --from-literal=OPENAI_API_KEY="$OPENAI_API_KEY" \
           --dry-run=client -o yaml | kubectl apply -f -
-
+          
+        kubectl apply -f $MANIFESTS_DIR/app-postgres-secret.yaml
         kubectl apply -f $MANIFESTS_DIR/app-postgres-config.yaml
         kubectl apply -f $MANIFESTS_DIR/app-deploy-service.yaml
         kubectl set image deployment/flask-app flask-app=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
