@@ -78,7 +78,7 @@ jobs:
           deployment_name: "flask-app"
           container_name: "flask-app"
           app_directory: "application"
-          k8s_manifests_dir: "Flask-app/kube-app-postgres"
+          k8s_manifests_dir: "application/kube-app-postgres"
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
 
 
