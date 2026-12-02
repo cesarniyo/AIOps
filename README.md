@@ -144,7 +144,9 @@
 				Open http://<EXTERNAL-IP> in your browser.
 
 
-NOTE: to delete the application start by deleting the loadbalancers auto-created during k8s deployment
+NOTE: to delete the application start by deleting:
+- the loadbalancers auto-created during k8s deployment
+- images on ecr
 
 
 
