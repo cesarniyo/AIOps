@@ -24,20 +24,20 @@ runs:
         terraform init -backend-config=envs/dev.backend.conf
       shell: bash
 
-    - name: Terraform Plan
-      run: |
-        cd ${{ env.TERRAFORM_DIRECTORY }}
-        terraform plan
-      shell: bash
-
-    - name: Terraform Apply
-      run: |
-        cd ${{ env.TERRAFORM_DIRECTORY }}
-        terraform apply -auto-approve
-      shell: bash
-
-    # - name: Terraform Destroy
+    # - name: Terraform Plan
     #   run: |
     #     cd ${{ env.TERRAFORM_DIRECTORY }}
-    #     terraform destroy -auto-approve
-    #   shell: bash      
+    #     terraform plan
+    #   shell: bash
+
+    # - name: Terraform Apply
+    #   run: |
+    #     cd ${{ env.TERRAFORM_DIRECTORY }}
+    #     terraform apply -auto-approve
+    #   shell: bash
+
+    - name: Terraform Destroy
+      run: |
+        cd ${{ env.TERRAFORM_DIRECTORY }}
+        terraform destroy -auto-approve
+      shell: bash      
