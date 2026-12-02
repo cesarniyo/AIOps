@@ -143,6 +143,12 @@
 				kubectl get svc flask-app-service (glab the <EXTERNAL-IP> )
 				Open http://<EXTERNAL-IP> in your browser.
 
+
+NOTE: to delete the application start by deleting the loadbalancers auto-created during k8s deployment
+
+
+
+
 #=======================================================================================K8S RUN
 # Change: host='localhost'                 host='postgres-service'
 
