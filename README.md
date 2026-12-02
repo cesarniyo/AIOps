@@ -144,9 +144,10 @@
 				Open http://<EXTERNAL-IP> in your browser.
 
 
-NOTE: to delete the application start by deleting:
+CLEAN UP: before terraform deploy - manually delete:
 - the loadbalancers auto-created during k8s deployment
 - images on ecr
+- VPC
 
 
 
