@@ -46,3 +46,19 @@ module "eks" {
   node_role_arn    = module.iam.eks_node_role_arn
   subnet_ids       = module.network.subnet_id_private
 }
+
+
+
+# -----------------------------------------------------------
+# Custom Domain & SSL (Route 53 + ACM)
+# -----------------------------------------------------------
+module "dns" {
+  source                 = "./modules/dns"
+  domain_name            = var.domain_name
+  flask_elb_hostname     = "amazonaws.com"
+  streamlit_elb_hostname = "amazonaws.com"
+}
+
+output "acm_certificate_arn" {
+  value = module.dns.acm_certificate_arn
+}

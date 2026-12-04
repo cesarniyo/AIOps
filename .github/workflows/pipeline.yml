@@ -66,18 +66,18 @@ jobs:
         uses:  ./.github/actions/dev      
 
 
-      - name: Deploy App to EKS
-        uses: ./.github/actions/deploy-on-eks
-        with:
-          role_to_assume: ${{ env.ROLE_TO_ASSUME }}
-          aws_region: ${{ env.AWS_REGION }}
-          ecr_repository: "test-aiops-use2-flask-books-app"
-          cluster_name: "test-aiops-use2-eks"
-          deployment_name: "flask-app"
-          container_name: "flask-app"
-          app_directory: "application"
-          k8s_manifests_dir: "application/kube-app-postgres"
-          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+      # - name: Deploy App to EKS
+      #   uses: ./.github/actions/deploy-on-eks
+      #   with:
+      #     role_to_assume: ${{ env.ROLE_TO_ASSUME }}
+      #     aws_region: ${{ env.AWS_REGION }}
+      #     ecr_repository: "test-aiops-use2-flask-books-app"
+      #     cluster_name: "test-aiops-use2-eks"
+      #     deployment_name: "flask-app"
+      #     container_name: "flask-app"
+      #     app_directory: "application"
+      #     k8s_manifests_dir: "application/kube-app-postgres"
+      #     openai_api_key: ${{ secrets.OPENAI_API_KEY }}
 
 
 

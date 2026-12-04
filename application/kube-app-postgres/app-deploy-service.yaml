@@ -19,9 +19,9 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: ://amazonaws.com
+          image: amazonaws.com
           ports:
-            - containerPort: 5000 # Verify this matches the EXPOSE / Gunicorn port in your Dockerfile
+            - containerPort: 5000
           envFrom:
             - configMapRef:
                 name: postgres-config
@@ -35,13 +35,22 @@ apiVersion: v1
 kind: Service
 metadata:
   name: flask-app-service
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<YOUR-ACM-CERTIFICATE-ARN>"
+    service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
 spec:
   type: LoadBalancer
   selector:
     app: flask-app
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
+      targetPort: 5000
+    - name: https
+      protocol: TCP
+      port: 443
       targetPort: 5000
 
 # ==========================================
@@ -66,7 +75,7 @@ spec:
     spec:
       containers:
         - name: streamlit-app
-          image: ://amazonaws.com
+          image: amazonaws.com
           command: ["streamlit", "run", "/app/flask-app/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
           ports:
             - containerPort: 8501
@@ -83,11 +92,20 @@ apiVersion: v1
 kind: Service
 metadata:
   name: streamlit-service
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<YOUR-ACM-CERTIFICATE-ARN>"
+    service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
 spec:
   type: LoadBalancer
   selector:
     app: streamlit-app
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
+      targetPort: 8501
+    - name: https
+      protocol: TCP
+      port: 443
       targetPort: 8501

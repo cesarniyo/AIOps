@@ -1,6 +1,6 @@
 # AIOps
-
-
+  AIOps is the process of applying AI to automate and improve IT operations
+ 
 
 # CODE NAVIGATION:
 
@@ -127,20 +127,20 @@
 
 			6. Deploy and Manage Applications
 				Once kubectl get nodes shows your EC2 nodes as Ready, you interact with the cluster by applying declarative YAML files:
-				bash
-			# Deploy an application (Deployment, Service, Secrets, etc.)
-				kubectl apply -f deployment.yaml
 
-			# Check running pods and public LoadBalancer URLs
+				# Deploy an application (Deployment, Service, Secrets, etc.)
+					kubectl apply -f deployment.yaml
+
+			7. Check running pods and public LoadBalancer URLs
 				kubectl get pods
 				kubectl get services
 
-			# View live container logs or open a shell inside a pod
+			8. View live container logs or open a shell inside a pod
 				kubectl logs <pod-name>
 				kubectl exec -it <pod-name> -- /bin/sh
 
-			# View you application
-				kubectl get svc flask-app-service (glab the <EXTERNAL-IP> )
+			9. View you application
+				kubectl get svc OR kubectl get svc flask-app-service (glab the <EXTERNAL-IP> )
 				Open http://<EXTERNAL-IP> in your browser.
 
 
