@@ -54,7 +54,7 @@ module "eks" {
 # -----------------------------------------------------------
 module "dns" {
   source                 = "./modules/dns"
-  domain_name            = var.domain_name
+  domain_name            = "dealstands.com"
   flask_elb_hostname     = "amazonaws.com"
   streamlit_elb_hostname = "amazonaws.com"
 }
