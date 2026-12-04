@@ -36,7 +36,7 @@ kind: Service
 metadata:
   name: flask-app-service
   annotations:
-    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<YOUR-ACM-CERTIFICATE-ARN>"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "arn:aws:acm:us-east-2:927765266034:certificate/898fd53d-31b4-4bcf-bdb9-d5d450303aed"
     service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
 spec:
@@ -93,7 +93,7 @@ kind: Service
 metadata:
   name: streamlit-service
   annotations:
-    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "<YOUR-ACM-CERTIFICATE-ARN>"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "arn:aws:acm:us-east-2:927765266034:certificate/898fd53d-31b4-4bcf-bdb9-d5d450303aed"
     service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "http"
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
 spec:
