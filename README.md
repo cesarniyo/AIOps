@@ -156,7 +156,7 @@
 CLEAN UP: before terraform deploy - manually delete:
 - the loadbalancers auto-created during k8s deployment
 - images on ecr
-- VPC
+- VPC 
 
 
 
