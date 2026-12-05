@@ -6,4 +6,4 @@ data:
   POSTGRES_HOST: "postgres.ckdebnjhkdnb.us-east-2.rds.amazonaws.com" # Replace with the RDS endpoint
   POSTGRES_PORT: "5432"
   POSTGRES_DB: "postgres" # Or the specific database name
-  STREAMLIT_URL: "https://dealstands.com" # Update to Streamlit LoadBalancer URL after first deploy.
+  STREAMLIT_URL: "https://agent.dealstands.com" # Update to Streamlit LoadBalancer URL after first deploy.
