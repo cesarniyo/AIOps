@@ -49,16 +49,16 @@ module "eks" {
 
 
 
-# -----------------------------------------------------------
-# Custom Domain & SSL (Route 53 + ACM) : Update the manifest with domain and Certificate
-# -----------------------------------------------------------
-module "dns" {
-  source                 = "./modules/dns"
-  domain_name            = "dealstands.com"
-  flask_elb_hostname     = "a000fdaa19b9444d487e2a29216b3182-1251217371.us-east-2.elb.amazonaws.com" # known after eks deployed
-  streamlit_elb_hostname = "abde38710ab414cb4abfef265d2e31c5-60365921.us-east-2.elb.amazonaws.com"   # known after eks deployed
-}
+# # -----------------------------------------------------------
+# # Custom Domain & SSL (Route 53 + ACM) : Update the manifest with domain and Certificate
+# # -----------------------------------------------------------
+# module "dns" {
+#   source                 = "./modules/dns"
+#   domain_name            = "dealstands.com"
+#   flask_elb_hostname     = "a000fdaa19b9444d487e2a29216b3182-1251217371.us-east-2.elb.amazonaws.com" # known after eks deployed
+#   streamlit_elb_hostname = "abde38710ab414cb4abfef265d2e31c5-60365921.us-east-2.elb.amazonaws.com"   # known after eks deployed
+# }
 
-output "acm_certificate_arn" {
-  value = module.dns.acm_certificate_arn
-}
+# output "acm_certificate_arn" {
+#   value = module.dns.acm_certificate_arn
+# }

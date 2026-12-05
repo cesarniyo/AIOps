@@ -146,9 +146,9 @@
 
 		# CUSTOM DOMAIN:
 		    TO access the apps from custom domain: 
-			  - uncomment the dns terrafom code from terraform/main.tf
-			  - Provide the loadbalancer urls from "kubectl get svc"
-			  - 
+			  - Uncomment the dns terrafom code from terraform/main.tf (1)
+			  - Provide the loadbalancer urls from "kubectl get svc" into terraform/main.tf  (2) 
+			  - Use manifests from kube-app-postgres/custom-domain-manifests : review them for update before apply
 
 
 
