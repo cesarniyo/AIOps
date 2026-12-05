@@ -11,6 +11,7 @@
 		-ecr
 		-rds
 		-eks
+		-dns
 
 
 		# APPLICATION:
@@ -142,6 +143,14 @@
 			9. View you application
 				kubectl get svc OR kubectl get svc flask-app-service (glab the <EXTERNAL-IP> )
 				Open http://<EXTERNAL-IP> in your browser.
+
+		# CUSTOM DOMAIN:
+		    TO access the apps from custom domain: 
+			  - uncomment the dns terrafom code from terraform/main.tf
+			  - Provide the loadbalancer urls from "kubectl get svc"
+			  - 
+
+
 
 
 CLEAN UP: before terraform deploy - manually delete:
